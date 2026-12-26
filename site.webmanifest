@@ -1,0 +1,17 @@
+{
+  "name": "Amma Pastries E-City",
+  "short_name": "Amma Pastries",
+  "description": "Freshly baked cakes, bakery treats, biscuits, puffs, and traditional snacks in Electronic City, Bengaluru.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF9F0",
+  "theme_color": "#452719",
+  "icons": [
+    {
+      "src": "assets/logo/amma-pastries-logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

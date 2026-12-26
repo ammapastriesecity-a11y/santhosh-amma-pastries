@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Amma Pastries E-City — Fresh Cream Cakes, Bakery Treats &amp; Traditional Snacks | Electronic City, Bengaluru
+    </title>
+    <meta
+      name="description"
+      content="Order freshly baked cakes, doughnuts, brownies, biscuits, puffs, breads, and traditional South Indian snacks from Amma Pastries E-City in Electronic City, Bengaluru. Easy Home Delivery &amp; Store Pickup via WhatsApp."
+    />
+    <meta name="theme-color" content="#452719" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph / WhatsApp Link Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Amma Pastries E-City — Freshly Baked Happiness, Made with Love" />
+    <meta
+      property="og:description"
+      content="Fresh cream cakes, bakery specials, crisp biscuits, puffs &amp; traditional South Indian snacks in Electronic City, Bengaluru. Order directly on WhatsApp."
+    />
+    <meta property="og:image" content="images/hero-bakery.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Official Brand Favicon & Web App Manifest -->
+    <link rel="icon" type="image/jpeg" href="assets/logo/amma-pastries-logo.jpg" />
+    <link rel="apple-touch-icon" href="assets/logo/amma-pastries-logo.jpg" />
+    <link rel="manifest" href="site.webmanifest" />
+
+    <!-- Google Fonts: Playfair Display (Luxury Serif) & Plus Jakarta Sans (Clean Modern Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/styles.css?v=20261226d" />
+  </head>
+  <body>
+    <!-- Subtle Page Loader -->
+    <div id="pageLoader" class="page-loader" aria-hidden="true">
+      <img
+        src="assets/logo/amma-pastries-logo.jpg"
+        alt="Amma Pastries E-City"
+        class="js-brand-logo loader-logo"
+      />
+      <div class="loader-emblem"></div>
+      <div class="loader-brand">Amma Pastries E-City</div>
+    </div>
+
+    <!-- Top Announcement Strip -->
+    <div class="top-strip">
+      Freshly baked daily in <strong>Electronic City, Bengaluru</strong> &nbsp;•&nbsp; Home Delivery &amp; Store Pickup via WhatsApp: <strong>+91 8150952899</strong>
+    </div>
+
+    <!-- Sticky Header & Navigation -->
+    <header id="siteHeader" class="site-header">
+      <div class="container nav-inner">
+        <a href="#home" class="brand-logo" aria-label="Amma Pastries E-City Home">
+          <img
+            src="assets/logo/amma-pastries-logo.jpg"
+            alt="Amma Pastries E-City Official Logo"
+            class="js-brand-logo brand-logo-img"
+          />
+          <span class="brand-text">
+            <span class="brand-name">Amma Pastries</span>
+            <span class="brand-sub">E-City • Bengaluru</span>
+          </span>
+        </a>
+
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a href="#home" class="nav-link active">Home</a></li>
+            <li><a href="#catalogue" class="nav-link" data-nav-filter="all">Our Products</a></li>
+            <li><a href="#cakes" class="nav-link">Cakes</a></li>
+            <li><a href="#catalogue" class="nav-link" data-nav-filter="bakery-snacks">Bakery &amp; Snacks</a></li>
+            <li><a href="#about" class="nav-link">About Us</a></li>
+            <li><a href="#contact" class="nav-link">Contact Us</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <button
+            type="button"
+            id="openCartNavBtn"
+            class="cart-nav-btn"
+            aria-label="Open My Cart"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="8" cy="21" r="1"></circle>
+              <circle cx="19" cy="21" r="1"></circle>
+              <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+            </svg>
+            <span class="cart-label">My Cart</span>
+            <span id="navCartBadge" class="cart-badge">0</span>
+          </button>
+
+          <a
+            id="navWhatsappBtn"
+            href="https://wa.me/918150952899"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="whatsapp-nav-btn"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>WhatsApp Order</span>
+          </a>
+
+          <button
+            type="button"
+            id="mobileMenuBtn"
+            class="mobile-menu-btn"
+            aria-label="Open navigation menu"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileNavDrawer" class="mobile-nav-drawer" aria-hidden="true">
+      <div class="mobile-nav-panel">
+        <div class="mobile-nav-header">
+          <div class="brand-logo">
+            <img
+              src="assets/logo/amma-pastries-logo.jpg"
+              alt="Amma Pastries E-City Official Logo"
+              class="js-brand-logo brand-logo-img brand-logo-img--sm"
+            />
+            <span class="brand-name">Amma Pastries E-City</span>
+          </div>
+          <button type="button" id="closeMobileMenuBtn" class="icon-btn" aria-label="Close menu">✕</button>
+        </div>
+        <ul class="mobile-nav-links">
+          <li><a href="#home" class="mobile-nav-link">Home</a></li>
+          <li><a href="#catalogue" class="mobile-nav-link" data-nav-filter="all">Our Products (95)</a></li>
+          <li><a href="#cakes" class="mobile-nav-link">Fresh Cream Cakes</a></li>
+          <li><a href="#catalogue" class="mobile-nav-link" data-nav-filter="bakery-snacks">Bakery &amp; Snacks</a></li>
+          <li><a href="#about" class="mobile-nav-link">About Us</a></li>
+          <li><a href="#contact" class="mobile-nav-link">Contact Us</a></li>
+          <li>
+            <button type="button" id="mobileCartBtn">
+              <span>My Cart</span>
+              <span id="mobileCartBadge" class="cart-badge">0</span>
+            </button>
+          </li>
+        </ul>
+        <a
+          id="mobileWhatsappBtn"
+          href="https://wa.me/918150952899"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-whatsapp"
+          style="margin-top: auto; width: 100%;"
+        >
+          Order on WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <main>
+      <!-- ===================================================================
+           HERO SECTION
+           =================================================================== -->
+      <section id="home" class="hero">
+        <img
+          src="images/hero-bakery.jpg"
+          alt="Freshly baked celebration cakes and artisan pastries at Amma Pastries E-City"
+          class="hero-bg"
+        />
+        <div class="hero-overlay"></div>
+        <div class="container">
+          <div class="hero-content">
+            <div class="hero-brand-logo-wrap js-hero-logo-wrap">
+              <img
+                src="assets/logo/amma-pastries-logo.jpg"
+                alt="Amma Pastries E-City Official Logo"
+                class="js-brand-logo hero-brand-logo"
+              />
+            </div>
+            <div class="hero-eyebrow">
+              <span>✦</span> Artisan Bakery • Electronic City, Bengaluru
+            </div>
+            <h1 class="hero-title">Freshly Baked Happiness, Made with Love.</h1>
+            <p class="hero-subtitle">
+              From delicious cakes to freshly baked treats and traditional snacks, discover the taste of Amma Pastries.
+            </p>
+            <div class="hero-actions">
+              <a href="#catalogue" class="btn btn-gold">
+                Explore Our Menu
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a
+                id="heroWhatsappBtn"
+                href="https://wa.me/918150952899"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-whatsapp"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                </svg>
+                Order on WhatsApp
+              </a>
+            </div>
+            <div class="hero-trust">
+              <span class="hero-trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                95+ Fresh Menu Items
+              </span>
+              <span class="hero-trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Home Delivery &amp; Store Pickup
+              </span>
+              <span class="hero-trust-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                Instant WhatsApp Ordering
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           FEATURED CATEGORIES (7 Categories)
+           =================================================================== -->
+      <section id="categories" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Curated Collections</span>
+            <h2 class="section-title">Explore Our Bakery Categories</h2>
+            <p class="section-desc">
+              Handcrafted celebration cakes, warm oven-fresh puffs, crisp traditional snacks, and melt-in-mouth biscuits — all made fresh for Electronic City.
+            </p>
+          </div>
+          <div id="categoriesGrid" class="categories-grid"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           BESTSELLERS SECTION
+           =================================================================== -->
+      <section id="bestsellers" class="section section-cream">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Customer Favourites</span>
+            <h2 class="section-title">Our Bestsellers</h2>
+            <p class="section-desc">
+              The treats our Electronic City regulars come back for every day — from rich Choco Truffle cakes to crisp Dilpasand and warm Veg Puffs.
+            </p>
+          </div>
+          <div id="bestsellersGrid" class="products-grid"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           PREMIUM FRESH CREAM CAKES COLLECTION (Category B — 24 Cakes)
+           =================================================================== -->
+      <section id="cakes" class="section section-dark">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Celebration Patisserie</span>
+            <h2 class="section-title">Premium Fresh Cream Cakes</h2>
+            <p class="section-desc">
+              24 signature flavours crafted with light sponge and whipped fresh cream. Add a custom celebration message, pick your required date, and order effortlessly on WhatsApp.
+            </p>
+          </div>
+
+          <div class="cake-banner">
+            <div class="cake-banner-text">
+              <h3>Planning a Birthday, Anniversary, or Celebration?</h3>
+              <p>
+                Personalize any cake with a custom message, special instructions, and your preferred pickup or delivery date.
+              </p>
+            </div>
+            <button type="button" id="openCustomCakeBannerBtn" class="btn btn-gold">
+              Customize a Cake Now
+            </button>
+          </div>
+
+          <div id="cakesGrid" class="products-grid"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           COMPLETE PRODUCT CATALOGUE (All 95 Products)
+           =================================================================== -->
+      <section id="catalogue" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Complete Menu</span>
+            <h2 class="section-title">Our Full Bakery &amp; Snacks Catalogue</h2>
+            <p class="section-desc">
+              Browse all 95 freshly prepared items across cakes, bakery specials, biscuits, traditional snacks, chips, mixtures, puffs, and breads.
+            </p>
+          </div>
+
+          <div class="catalogue-toolbar">
+            <div class="toolbar-top">
+              <div class="search-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                  type="search"
+                  id="searchInput"
+                  placeholder="Search cakes, brownies, biscuits, murukku, puffs..."
+                  aria-label="Search products by name"
+                />
+                <button
+                  type="button"
+                  id="clearSearchBtn"
+                  class="search-clear-btn"
+                  aria-label="Clear search"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div class="sort-controls">
+                <label for="sortSelect">Sort by:</label>
+                <select id="sortSelect" class="sort-select">
+                  <option value="default">Featured</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="name-asc">Name: A to Z</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="filterPills" class="filter-pills" role="tablist" aria-label="Filter products by category"></div>
+          </div>
+
+          <div class="catalogue-meta">
+            <span id="resultsCount">Showing 95 of 95 products</span>
+            <button
+              type="button"
+              id="resetFiltersBtn"
+              class="btn btn-outline btn-sm"
+              style="display: none;"
+            >
+              Reset Filters
+            </button>
+          </div>
+
+          <div id="catalogueGrid" class="products-grid"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           WHY CHOOSE AMMA PASTRIES
+           =================================================================== -->
+      <section class="section section-cream">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Our Promise</span>
+            <h2 class="section-title">Why Choose Amma Pastries?</h2>
+            <p class="section-desc">
+              Every cake, biscuit, puff, and snack is prepared with care, consistency, and warmth.
+            </p>
+          </div>
+
+          <div class="why-grid">
+            <div class="why-card">
+              <div class="why-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4"></path><path d="m4.93 4.93 2.83 2.83"></path><path d="M2 12h4"></path><path d="m19.07 4.93-2.83 2.83"></path><path d="M22 12h-4"></path><circle cx="12" cy="14" r="5"></circle></svg>
+              </div>
+              <h3>Freshly Prepared</h3>
+              <p>Baked and prepared fresh daily so every bite tastes warm, crisp, and delicious.</p>
+            </div>
+
+            <div class="why-card">
+              <div class="why-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+              </div>
+              <h3>Quality Ingredients</h3>
+              <p>Carefully selected fresh cream, rich cocoa, nuts, and authentic spices in every batch.</p>
+            </div>
+
+            <div class="why-card">
+              <div class="why-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect></svg>
+              </div>
+              <h3>Delicious Variety</h3>
+              <p>95+ menu items from celebration cheesecakes to traditional murukku and hot puffs.</p>
+            </div>
+
+            <div class="why-card">
+              <div class="why-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12"></path><path d="M6 8h12"></path><path d="m6 13 8.5 8"></path><path d="M6 13h3"></path><path d="M9 13c6.667 0 6.667-10 0-10"></path></svg>
+              </div>
+              <h3>Affordable Prices</h3>
+              <p>Honest, transparent neighbourhood pricing with zero hidden fees or inflated markups.</p>
+            </div>
+
+            <div class="why-card">
+              <div class="why-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+              </div>
+              <h3>Easy WhatsApp Ordering</h3>
+              <p>Build your cart in seconds and send your complete order directly to our bakery team.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           ABOUT US SECTION
+           =================================================================== -->
+      <section id="about" class="section">
+        <div class="container">
+          <div class="about-grid">
+            <div class="about-image-wrap">
+              <img
+                src="images/cat-tea-cakes.jpg"
+                alt="Freshly baked tea cakes, ghee cake, and traditional treats at Amma Pastries E-City"
+              />
+            </div>
+
+            <div>
+              <span class="section-eyebrow">Our Story</span>
+              <h2 class="section-title">Warmth &amp; Flavour in Every Bite</h2>
+              <blockquote class="about-quote">
+                “At Amma Pastries E-City, we believe every bite should bring happiness. From delicious cakes and freshly baked bakery treats to traditional snacks and crispy favourites, we bring quality, freshness and taste together.”
+              </blockquote>
+              <p style="color: var(--text-muted); margin-bottom: 10px;">
+                Located in Electronic City Phase I, Bengaluru, Amma Pastries E-City is your trusted neighbourhood destination for celebration fresh cream cakes, evening tea-time snacks, crisp biscuits, and oven-fresh puffs.
+              </p>
+
+              <div class="about-highlights">
+                <div class="about-stat">
+                  <strong>24+</strong>
+                  <span>Signature Fresh Cream Cakes</span>
+                </div>
+                <div class="about-stat">
+                  <strong>95</strong>
+                  <span>Fresh Bakery &amp; Snack Items</span>
+                </div>
+              </div>
+
+              <a href="#catalogue" class="btn btn-primary">Browse All 95 Items</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           CONTACT US & STORE LOCATION SECTION
+           =================================================================== -->
+      <section id="contact" class="section section-cream">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">Visit or Order</span>
+            <h2 class="section-title">Contact Amma Pastries E-City</h2>
+            <p class="section-desc">
+              Visit our bakery in Electronic City Phase I for store pickup, or send your order directly on WhatsApp for quick confirmation.
+            </p>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-card">
+              <div class="why-icon" style="margin: 0 0 6px;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </div>
+              <h3>Store Address</h3>
+              <p id="contactAddressText">
+                Next to Bharat Petrol Pump, Opposite BESCOM Sub Division, Sai Baba Temple Road, Hulimangala Main Road, Hobli, Electronic City Phase I, Jigani, Bengaluru, Karnataka 560105.
+              </p>
+            </div>
+
+            <div class="contact-card">
+              <div class="why-icon" style="margin: 0 0 6px;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+              </div>
+              <h3>WhatsApp Ordering</h3>
+              <p>
+                <strong>+91 8150952899</strong><br />
+                Send your cart or custom cake request directly on WhatsApp. Our team will confirm availability, timing, and any delivery charges.
+              </p>
+              <a
+                id="contactWhatsappBtn"
+                href="https://wa.me/918150952899"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-whatsapp btn-sm"
+                style="align-self: flex-start; margin-top: auto;"
+              >
+                Chat on WhatsApp
+              </a>
+            </div>
+
+            <div class="contact-card">
+              <div class="why-icon" style="margin: 0 0 6px;">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+              </div>
+              <h3>Delivery &amp; Store Pickup</h3>
+              <p>
+                <strong>Home Delivery:</strong> Available across Electronic City. Delivery charges will be confirmed by our team on WhatsApp.<br />
+                <strong>Store Pickup:</strong> Pick up fresh from our Electronic City Phase I store at your preferred time.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         FOOTER
+         =================================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="brand-logo" style="margin-bottom: 14px;">
+              <img
+                src="assets/logo/amma-pastries-logo.jpg"
+                alt="Amma Pastries E-City Official Logo"
+                class="js-brand-logo brand-logo-img brand-logo-img--footer"
+              />
+              <span class="brand-text">
+                <span class="brand-name" style="color: var(--ivory);">Amma Pastries E-City</span>
+                <span class="brand-sub" style="color: var(--gold);">Electronic City, Bengaluru</span>
+              </span>
+            </div>
+            <p style="font-size: 0.88rem; line-height: 1.65; margin: 0 0 18px;">
+              Freshly baked happiness, made with love. Serving Electronic City with fresh cream cakes, bakery specials, crisp biscuits, puffs, and traditional South Indian snacks.
+            </p>
+            <a
+              id="footerWhatsappBtn"
+              href="https://wa.me/918150952899"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp btn-sm"
+            >
+              Order on WhatsApp
+            </a>
+          </div>
+
+          <div>
+            <h4 class="footer-title">Quick Links</h4>
+            <ul class="footer-links">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#catalogue" data-nav-filter="all">Our Products</a></li>
+              <li><a href="#cakes">Fresh Cream Cakes</a></li>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#contact">Contact Us</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="footer-title">Product Categories</h4>
+            <ul class="footer-links" id="footerCategoryLinks"></ul>
+          </div>
+
+          <div>
+            <h4 class="footer-title">Store Location</h4>
+            <p style="font-size: 0.86rem; line-height: 1.6; margin: 0 0 12px;">
+              Next to Bharat Petrol Pump, Opposite BESCOM Sub Division, Sai Baba Temple Road, Hulimangala Main Road, Hobli, Electronic City Phase I, Jigani, Bengaluru, Karnataka 560105.
+            </p>
+            <p style="font-size: 0.88rem; margin: 0;">
+              WhatsApp: <strong style="color: var(--gold);">+91 8150952899</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© <span id="currentYear"></span> Amma Pastries E-City. All rights reserved.</span>
+          <span>Electronic City, Bengaluru • Orders confirmed via WhatsApp</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ===================================================================
+         SLIDE-OVER SHOPPING CART DRAWER
+         =================================================================== -->
+    <div id="cartBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+    <aside
+      id="cartDrawer"
+      class="cart-drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cartDrawerTitle"
+    >
+      <div class="drawer-header">
+        <h2 id="cartDrawerTitle">My Cart</h2>
+        <button type="button" id="closeCartBtn" class="icon-btn" aria-label="Close cart">✕</button>
+      </div>
+      <div id="cartDrawerBody" class="drawer-body"></div>
+      <div id="cartDrawerFooter" class="drawer-footer" style="display: none;">
+        <div class="summary-row">
+          <span>Items (<span id="cartSummaryCount">0</span>)</span>
+          <span id="cartSubtotal">₹0</span>
+        </div>
+        <div class="summary-row total">
+          <span>Order Total</span>
+          <span id="cartTotal">₹0</span>
+        </div>
+        <div class="delivery-notice-pill">
+          <strong>Note:</strong> Delivery charges will be confirmed by our team on WhatsApp.
+        </div>
+        <div class="drawer-actions">
+          <button type="button" id="proceedCheckoutBtn" class="btn btn-whatsapp" style="width: 100%;">
+            Proceed to WhatsApp Checkout
+          </button>
+          <button type="button" id="continueShoppingBtn" class="btn btn-outline btn-sm" style="width: 100%;">
+            Continue Shopping
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================================================================
+         WHATSAPP CHECKOUT MODAL
+         =================================================================== -->
+    <div id="checkoutModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="checkoutModalTitle">WhatsApp Checkout</h3>
+          <button type="button" id="closeCheckoutBtn" class="icon-btn" aria-label="Close checkout">✕</button>
+        </div>
+        <div class="modal-body" id="checkoutModalBody">
+          <!-- Form View -->
+          <form id="checkoutForm" novalidate>
+            <div class="checkout-summary-box">
+              <h4>Order Summary</h4>
+              <ul id="checkoutMiniList" class="checkout-mini-list"></ul>
+              <div class="summary-row total" style="margin-bottom: 0; font-size: 1rem;">
+                <span>Total Amount</span>
+                <span id="checkoutTotalDisplay">₹0</span>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="custName">Customer Name <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="custName"
+                  class="form-input"
+                  placeholder="Enter your full name"
+                  required
+                />
+                <div class="form-error" id="errName">Please enter your name.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="custPhone">Mobile Number <span class="req">*</span></label>
+                <input
+                  type="tel"
+                  id="custPhone"
+                  class="form-input"
+                  placeholder="10-digit mobile number"
+                  required
+                />
+                <div class="form-error" id="errPhone">Please enter a valid 10-digit mobile number.</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Order Type <span class="req">*</span></label>
+              <div class="order-type-toggle">
+                <button type="button" class="order-type-btn active" data-order-type="delivery">
+                  Home Delivery
+                </button>
+                <button type="button" class="order-type-btn" data-order-type="pickup">
+                  Store Pickup
+                </button>
+              </div>
+            </div>
+
+            <!-- Delivery Address Field -->
+            <div class="form-group" id="deliveryAddressGroup">
+              <label class="form-label" for="custAddress">Full Delivery Address <span class="req">*</span></label>
+              <textarea
+                id="custAddress"
+                class="form-textarea"
+                rows="3"
+                placeholder="Flat/House No., Building/Apartment, Street, Landmark, Electronic City..."
+              ></textarea>
+              <div class="form-error" id="errAddress">Please enter your full delivery address.</div>
+              <div class="delivery-notice-pill" style="margin: 10px 0 0;">
+                Delivery charges will be confirmed by our team on WhatsApp.
+              </div>
+            </div>
+
+            <!-- Store Pickup Address Info -->
+            <div class="pickup-address-box" id="pickupAddressBox" style="display: none;">
+              <strong>Store Pickup Location — Amma Pastries E-City</strong>
+              Next to Bharat Petrol Pump, Opposite BESCOM Sub Division, Sai Baba Temple Road, Hulimangala Main Road, Hobli, Electronic City Phase I, Jigani, Bengaluru, Karnataka 560105.
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="prefDate" id="prefDateLabel">Preferred Delivery Date</label>
+                <input type="date" id="prefDate" class="form-input" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="prefTime" id="prefTimeLabel">Preferred Delivery Time</label>
+                <input type="time" id="prefTime" class="form-input" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="custInstructions">Additional Instructions (Optional)</label>
+              <textarea
+                id="custInstructions"
+                class="form-textarea"
+                rows="2"
+                placeholder="Any special request, landmark, or timing note..."
+              ></textarea>
+            </div>
+
+            <div class="whatsapp-notice-box">
+              <strong>Important:</strong> Clicking below opens WhatsApp with your prefilled order to <strong>+91 8150952899</strong>. Your order is confirmed only after our bakery team responds on WhatsApp.
+            </div>
+
+            <button type="submit" class="btn btn-whatsapp" style="width: 100%; padding: 15px 24px;">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              Place Order on WhatsApp
+            </button>
+          </form>
+
+          <!-- Post-Submit Instruction Screen -->
+          <div id="checkoutSuccessScreen" class="wa-success-screen" style="display: none;">
+            <div class="wa-success-icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+            </div>
+            <h3 style="margin-bottom: 8px;">Your Order Message is Ready on WhatsApp</h3>
+            <p style="color: var(--text-muted); font-size: 0.92rem; max-width: 480px; margin: 0 auto 12px;">
+              Please press <strong>Send</strong> inside WhatsApp to transmit your order to <strong>Amma Pastries E-City (+91 8150952899)</strong>.
+              <br />
+              <strong>Note:</strong> Your order is <em>not confirmed yet</em> — our bakery team will confirm your order and any delivery charges directly on WhatsApp.
+            </p>
+            <div id="waMessagePreview" class="wa-message-preview"></div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+              <a
+                id="reopenWaBtn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-whatsapp btn-sm"
+              >
+                Open WhatsApp Again
+              </a>
+              <button type="button" id="copyWaMsgBtn" class="btn btn-outline btn-sm">
+                Copy Order Message
+              </button>
+              <button type="button" id="finishOrderClearCartBtn" class="btn btn-primary btn-sm">
+                Done &amp; Clear Cart
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         CAKE CUSTOMIZATION MODAL
+         =================================================================== -->
+    <div id="cakeModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="cakeModalTitle">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3 id="cakeModalTitle">Customize Your Fresh Cream Cake</h3>
+          <button type="button" id="closeCakeModalBtn" class="icon-btn" aria-label="Close cake customization">✕</button>
+        </div>
+        <div class="modal-body">
+          <form id="cakeCustomForm">
+            <div class="form-group">
+              <label class="form-label" for="cakeFlavourSelect">Cake Flavour</label>
+              <select id="cakeFlavourSelect" class="form-select"></select>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="cakeWeightDisplay">Weight</label>
+                <input type="text" id="cakeWeightDisplay" class="form-input" readonly />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="cakePriceDisplay">Price</label>
+                <input type="text" id="cakePriceDisplay" class="form-input" readonly />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="cakeQtyInput">Quantity</label>
+                <input type="number" id="cakeQtyInput" class="form-input" min="1" max="20" value="1" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="cakeDateInput">Required Date (Pickup / Delivery)</label>
+                <input type="date" id="cakeDateInput" class="form-input" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cakeMessageInput">Custom Cake Message</label>
+              <input
+                type="text"
+                id="cakeMessageInput"
+                class="form-input"
+                maxlength="80"
+                placeholder='e.g. "Happy Birthday Ananya!"'
+              />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="cakeInstructionsInput">Special Instructions</label>
+              <textarea
+                id="cakeInstructionsInput"
+                class="form-textarea"
+                rows="2"
+                placeholder="Any colour theme, less cream, eggless enquiry, or pickup note..."
+              ></textarea>
+            </div>
+
+            <p style="font-size: 0.78rem; color: var(--text-muted); margin: 0 0 18px;">
+              Looking for a larger custom weight (1 kg / 2 kg)? Mention it in Special Instructions and our team will confirm pricing on WhatsApp.
+            </p>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <button type="submit" class="btn btn-primary" style="flex: 1;">
+                Add Cake to Cart
+              </button>
+              <button type="button" id="directCakeWaBtn" class="btn btn-whatsapp" style="flex: 1;">
+                Order Directly on WhatsApp
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <a
+      id="floatingWaBtn"
+      href="https://wa.me/918150952899"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="floating-wa"
+      aria-label="Order on WhatsApp"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+      </svg>
+      <span>Order on WhatsApp</span>
+    </a>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="js/app.js?v=20261226d"></script>
+  </body>
+</html>
