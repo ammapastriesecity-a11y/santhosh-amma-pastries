@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T07:27:19.439Z",
+  "updatedAt": "2026-12-26T07:28:25.077Z",
   "products": [
     {
       "id": "special-plump-cake",
@@ -1024,18 +1024,6 @@
       "bestseller": false,
       "featured": false,
       "description": "Moist spiced carrot tea cake enriched with crunchy dry fruits."
-    },
-    {
-      "id": "fruit-plum-cake",
-      "name": "Fruit Plum Cake",
-      "price": 100,
-      "weight": "",
-      "category": "bakery-specials",
-      "menuGroup": "C",
-      "image": "images/menu/fruit-plum-cake.jpg",
-      "bestseller": false,
-      "featured": false,
-      "description": "Rich spiced plum cake studded with candied fruits and nuts."
     },
     {
       "id": "crush-cake",
