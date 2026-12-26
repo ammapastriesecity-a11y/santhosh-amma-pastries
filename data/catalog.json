@@ -1,7 +1,92 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T07:28:25.077Z",
+  "updatedAt": "2026-12-26T07:34:46.319Z",
   "products": [
+    {
+      "id": "kit-kat-donut",
+      "name": "kit kat donut",
+      "price": 60,
+      "weight": "per piece",
+      "category": "bakery-specials",
+      "menuGroup": "B",
+      "image": "images/cat-fresh-cream-cakes.jpg",
+      "bestseller": false,
+      "featured": false,
+      "description": ""
+    },
+    {
+      "id": "caramell-vanilla-chocobun",
+      "name": "caramell vanilla chocobun",
+      "price": 60,
+      "weight": "per piece",
+      "category": "breads-buns",
+      "menuGroup": "B",
+      "image": "images/cat-fresh-cream-cakes.jpg",
+      "bestseller": false,
+      "featured": false,
+      "description": ""
+    },
+    {
+      "id": "korean-cheesebun",
+      "name": "korean cheesebun",
+      "price": 70,
+      "weight": "per piece",
+      "category": "breads-buns",
+      "menuGroup": "B",
+      "image": "images/cat-fresh-cream-cakes.jpg",
+      "bestseller": false,
+      "featured": false,
+      "description": ""
+    },
+    {
+      "id": "paneer-roll-0sq2",
+      "name": "paneer roll",
+      "price": 50,
+      "weight": "per piece",
+      "category": "puffs-rolls",
+      "menuGroup": "B",
+      "image": "images/cat-fresh-cream-cakes.jpg",
+      "bestseller": false,
+      "featured": false,
+      "description": ""
+    },
+    {
+      "id": "egg-roll-guyk",
+      "name": "egg roll",
+      "price": 50,
+      "weight": "per piece",
+      "category": "puffs-rolls",
+      "menuGroup": "B",
+      "image": "images/cat-fresh-cream-cakes.jpg",
+      "bestseller": false,
+      "featured": false,
+      "description": ""
+    },
+    {
+      "id": "veg-burger",
+      "name": "veg burger",
+      "price": 70,
+      "weight": "per piece",
+      "category": "breads-buns",
+      "menuGroup": "B",
+      "image": "images/cat-fresh-cream-cakes.jpg",
+      "bestseller": false,
+      "featured": false,
+      "description": ""
+    },
+    {
+      "id": "grilled-veg-sandwich",
+      "name": "grilled veg sandwich",
+      "price": 90,
+      "weight": "per piece",
+      "category": "fresh-cream-cakes",
+      "menuGroup": "B",
+      "image": "images/cat-fresh-cream-cakes.jpg",
+      "bestseller": false,
+      "featured": false,
+      "description": "",
+      "isCake": false
+    },
     {
       "id": "special-plump-cake",
       "name": "special  plump cake",
