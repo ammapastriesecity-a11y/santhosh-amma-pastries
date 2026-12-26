@@ -1,7 +1,58 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26T06:03:23Z",
+  "updatedAt": "2026-12-26T07:27:19.439Z",
   "products": [
+    {
+      "id": "special-plump-cake",
+      "name": "special  plump cake",
+      "price": 150,
+      "weight": "250",
+      "category": "fresh-cream-cakes",
+      "menuGroup": "B",
+      "image": "images/cat-fresh-cream-cakes.jpg",
+      "bestseller": false,
+      "featured": false,
+      "description": "",
+      "isCake": false
+    },
+    {
+      "id": "plum-cake",
+      "name": "plum cake",
+      "price": 100,
+      "weight": "250g",
+      "category": "bakery-specials",
+      "menuGroup": "B",
+      "image": "images/cat-fresh-cream-cakes.jpg",
+      "bestseller": false,
+      "featured": false,
+      "description": ""
+    },
+    {
+      "id": "blueberry-cheesecake",
+      "name": "blueberry cheesecake",
+      "price": 550,
+      "weight": "500g",
+      "category": "fresh-cream-cakes",
+      "menuGroup": "B",
+      "image": "images/cat-fresh-cream-cakes.jpg",
+      "bestseller": true,
+      "featured": false,
+      "description": "",
+      "isCake": false
+    },
+    {
+      "id": "lotus-biscoff-cheesecake",
+      "name": "lotus biscoff cheesecake",
+      "price": 600,
+      "weight": "500g",
+      "category": "fresh-cream-cakes",
+      "menuGroup": "B",
+      "image": "images/cat-fresh-cream-cakes.jpg",
+      "bestseller": true,
+      "featured": false,
+      "description": "",
+      "isCake": false
+    },
     {
       "id": "doughnut",
       "name": "Doughnut",
@@ -13,18 +64,6 @@
       "bestseller": true,
       "featured": true,
       "description": "Soft, pillowy freshly glazed bakery doughnut."
-    },
-    {
-      "id": "mini-doughnut",
-      "name": "Mini Doughnut",
-      "price": 20,
-      "weight": "",
-      "category": "bakery-specials",
-      "menuGroup": "A",
-      "image": "images/prod-doughnut.jpg",
-      "bestseller": false,
-      "featured": false,
-      "description": "Bite-sized sweet glazed doughnut treat."
     },
     {
       "id": "vanilla-cream-bun",
@@ -459,30 +498,6 @@
       "description": "Crisp spiced Kabuli chickpeas with a satisfying savoury bite."
     },
     {
-      "id": "tapioca-chips",
-      "name": "Tapioca Chips",
-      "price": 60,
-      "weight": "150g",
-      "category": "chips-mixtures",
-      "menuGroup": "A",
-      "image": "images/menu/tapioca-chips.jpg",
-      "bestseller": false,
-      "featured": false,
-      "description": "Crunchy golden kappa (tapioca) chips seasoned to perfection."
-    },
-    {
-      "id": "shankarpalya-sweet",
-      "name": "Shankarpalya Sweet",
-      "price": 80,
-      "weight": "200g",
-      "category": "traditional-snacks",
-      "menuGroup": "A",
-      "image": "images/menu/shankarpalya.jpg",
-      "bestseller": false,
-      "featured": false,
-      "description": "Crisp diamond-cut sweet flour bites with a hint of cardamom."
-    },
-    {
       "id": "round-nippattu",
       "name": "Round Nippattu",
       "price": 80,
@@ -565,30 +580,6 @@
       "bestseller": false,
       "featured": false,
       "description": "Wholesome roasted peanut & jaggery round chikkis."
-    },
-    {
-      "id": "block-sesame",
-      "name": "Block Sesame",
-      "price": 80,
-      "weight": "200g",
-      "category": "traditional-snacks",
-      "menuGroup": "A",
-      "image": "images/menu/sesame-bar.jpg",
-      "bestseller": false,
-      "featured": false,
-      "description": "Traditional black sesame & jaggery sweet energy bars."
-    },
-    {
-      "id": "white-sesame",
-      "name": "White Sesame",
-      "price": 80,
-      "weight": "200g",
-      "category": "traditional-snacks",
-      "menuGroup": "A",
-      "image": "images/menu/sesame-bar.jpg",
-      "bestseller": false,
-      "featured": false,
-      "description": "Crisp toasted white sesame & jaggery sweet bites."
     },
     {
       "id": "baby-cashew-biscuit",
@@ -745,19 +736,6 @@
       "description": "Crimson cocoa velvet sponge paired with smooth cream-cheese frosting."
     },
     {
-      "id": "rainbow-cheesecake",
-      "name": "Rainbow Cheesecake",
-      "price": 450,
-      "weight": "½ kg",
-      "category": "fresh-cream-cakes",
-      "menuGroup": "B",
-      "isCake": true,
-      "image": "images/prod-berry-cake.jpg",
-      "bestseller": false,
-      "featured": false,
-      "description": "Joyful multi-layered celebration cake finished with creamy cheesecake glaze."
-    },
-    {
       "id": "oreo-cheesecake",
       "name": "Oreo Cheesecake",
       "price": 450,
@@ -808,19 +786,6 @@
       "bestseller": false,
       "featured": false,
       "description": "Aromatic roasted coffee-infused cheesecake with velvety cocoa finish."
-    },
-    {
-      "id": "galaxy-cheesecake",
-      "name": "Galaxy Cheesecake",
-      "price": 450,
-      "weight": "½ kg",
-      "category": "fresh-cream-cakes",
-      "menuGroup": "B",
-      "isCake": true,
-      "image": "images/prod-berry-cake.jpg",
-      "bestseller": false,
-      "featured": false,
-      "description": "Mirror-glazed cosmic cheesecake crafted for showstopping celebrations."
     },
     {
       "id": "chocolate-cheesecake",
