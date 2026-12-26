@@ -13,15 +13,15 @@ cd "/Users/shaman/amma pastry ecity" && git -c credential.helper= -c credential.
 ```
 
 When prompted:
-- **Username:** `ammapastry-bit`
-- **Password:** paste a GitHub Personal Access Token (from **GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens** with **Contents: Read and write** access for `amma-pastries-ecity-`).
+- **Username:** `ammapastriesecity-a11y`
+- **Password:** paste a GitHub Personal Access Token (from **GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens** with **Contents: Read and write** access for `santhosh-amma-pastries`).
 
 ---
 
 ## Step 2: Deploy Live on Vercel (Free HTTPS)
 
 1. Open **https://vercel.com/new**.
-2. Import **`ammapastry-bit/amma-pastries-ecity-`**.
+2. Import **`ammapastriesecity-a11y/santhosh-amma-pastries`**.
 3. Use these exact settings:
    - **Framework Preset:** `Other`
    - **Build Command:** *(leave empty)*
@@ -60,7 +60,7 @@ Once live, visit **`https://<your-domain>/admin`** (or click **Owner Admin** in 
   - **Instant Draft Preview:** Edits save immediately in your browser so you can preview them on the storefront before publishing.
 - **Publishing Changes Live for All Customers:**
   1. Click **Publish Live** in the Admin Dashboard header.
-  2. Paste a GitHub Fine-Grained Personal Access Token with **Contents: Read and write** permission for `ammapastry-bit/amma-pastries-ecity-` (saved only in your browser).
+  2. Paste a GitHub Fine-Grained Personal Access Token with **Contents: Read and write** permission for `ammapastriesecity-a11y/santhosh-amma-pastries` (saved only in your browser).
   3. Click **Publish Live to Website**. Uploaded photos are committed to `images/uploads/` and the updated menu is committed to `data/catalog.json` — Vercel automatically redeploys your live site in ~15–30 seconds at zero extra cost.
   4. You can also click **Download `catalog.json`** anytime for an offline backup.
 

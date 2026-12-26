@@ -4,15 +4,15 @@
  * slide-over cart drawer, cake customization modal, and WhatsApp checkout flow.
  */
 
-import { BUSINESS_CONFIG } from "./config.js?v=20261226g";
-import { CATEGORIES } from "./products.js?v=20261226g";
-import { loadCatalog } from "./catalog-store.js?v=20261226g";
-import { cart } from "./cart.js?v=20261226g";
+import { BUSINESS_CONFIG } from "./config.js?v=20261226h";
+import { CATEGORIES } from "./products.js?v=20261226h";
+import { loadCatalog } from "./catalog-store.js?v=20261226h";
+import { cart } from "./cart.js?v=20261226h";
 import {
   buildCartWhatsAppOrder,
   buildDirectCakeWhatsAppUrl,
   buildGeneralWhatsAppUrl,
-} from "./whatsapp.js?v=20261226g";
+} from "./whatsapp.js?v=20261226h";
 
 // ============================================================================
 // Application State

@@ -10,8 +10,8 @@
  *    the updated data/catalog.json directly to GitHub, triggering Vercel auto-deploy.
  */
 
-import { BUSINESS_CONFIG } from "./config.js?v=20261226g";
-import { CATEGORIES, PRODUCTS } from "./products.js?v=20261226g";
+import { BUSINESS_CONFIG } from "./config.js?v=20261226h";
+import { CATEGORIES, PRODUCTS } from "./products.js?v=20261226h";
 
 export const DRAFT_KEY = "amma_pastries_ecity_catalog_draft_v1";
 export const GH_TOKEN_KEY = "amma_pastries_ecity_gh_token_v1";

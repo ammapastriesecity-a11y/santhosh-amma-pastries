@@ -5,8 +5,8 @@
  * and one-click live publishing to GitHub (triggering Vercel auto-deploy).
  */
 
-import { BUSINESS_CONFIG } from "./config.js?v=20261226g";
-import { CATEGORIES } from "./products.js?v=20261226g";
+import { BUSINESS_CONFIG } from "./config.js?v=20261226h";
+import { CATEGORIES } from "./products.js?v=20261226h";
 import {
   clearGitHubToken,
   compressImageFile,
@@ -19,7 +19,7 @@ import {
   publishCatalogToGitHub,
   saveGitHubToken,
   saveProductDraft,
-} from "./catalog-store.js?v=20261226g";
+} from "./catalog-store.js?v=20261226h";
 
 const AUTH_SESSION_KEY = "amma_pastries_ecity_admin_unlocked_v1";
 const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));

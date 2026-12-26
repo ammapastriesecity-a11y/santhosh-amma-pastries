@@ -52,8 +52,8 @@ export const BUSINESS_CONFIG = {
   admin: {
     // Change this passcode in js/config.js before sharing your live admin URL
     passcode: "amma2026",
-    githubOwner: "ammapastry-bit",
-    githubRepo: "amma-pastries-ecity-",
+    githubOwner: "ammapastriesecity-a11y",
+    githubRepo: "santhosh-amma-pastries",
     githubBranch: "main",
     catalogPath: "data/catalog.json",
     uploadsDir: "images/uploads",
