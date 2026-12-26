@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Owner Admin Dashboard — Amma Pastries E-City</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#452719" />
+
+    <link rel="icon" type="image/jpeg" href="assets/logo/amma-pastries-logo.jpg" />
+    <link rel="apple-touch-icon" href="assets/logo/amma-pastries-logo.jpg" />
+
+    <!-- Luxury Bakery Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/styles.css?v=20261226g" />
+    <link rel="stylesheet" href="css/admin.css?v=20261226g" />
+  </head>
+  <body class="admin-body">
+    <!-- =====================================================================
+         PASSCODE LOCK SCREEN
+         ===================================================================== -->
+    <section id="adminLockScreen" class="admin-lock-screen" aria-label="Owner Login">
+      <div class="admin-lock-card">
+        <div class="admin-lock-logo-wrap">
+          <img
+            src="assets/logo/amma-pastries-logo.jpg"
+            alt="Amma Pastries E-City Official Logo"
+            class="admin-lock-logo"
+          />
+        </div>
+        <span class="section-eyebrow" style="display: block; margin-bottom: 6px;">
+          Electronic City, Bengaluru
+        </span>
+        <h1>Owner Admin</h1>
+        <p class="admin-lock-subtitle">
+          Enter your owner passcode to add products, edit prices, remove items, upload photos, and publish updates live.
+        </p>
+
+        <form id="adminLoginForm" class="admin-login-form" novalidate>
+          <div class="form-group" style="text-align: left;">
+            <label for="adminPasscodeInput" class="form-label">Owner Passcode</label>
+            <input
+              type="password"
+              id="adminPasscodeInput"
+              class="form-input"
+              placeholder="Enter passcode"
+              autocomplete="current-password"
+              required
+            />
+            <div id="adminLoginError" class="form-error">
+              Incorrect passcode. Please try again.
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            Unlock Dashboard
+          </button>
+        </form>
+
+        <a href="index.html" class="admin-back-link">← Back to Storefront</a>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         MAIN ADMIN DASHBOARD SHELL
+         ===================================================================== -->
+    <div id="adminDashboard" class="admin-shell" style="display: none;">
+      <!-- Sticky Header Bar -->
+      <header class="admin-header">
+        <div class="container admin-header-inner">
+          <a href="admin.html" class="admin-brand" aria-label="Owner Dashboard Home">
+            <img
+              src="assets/logo/amma-pastries-logo.jpg"
+              alt="Amma Pastries E-City Official Logo"
+              class="brand-logo-img loaded brand-logo-img--sm"
+            />
+            <div class="admin-brand-text">
+              <span class="admin-brand-name">Owner Dashboard</span>
+              <span id="adminStatusPill" class="admin-status-pill synced">Synced</span>
+            </div>
+          </a>
+
+          <div class="admin-header-actions">
+            <a href="index.html" class="btn btn-outline btn-sm">
+              View Storefront
+            </a>
+            <button type="button" id="openPublishBtn" class="btn btn-gold btn-sm">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="17 8 12 3 7 8"></polyline>
+                <line x1="12" y1="3" x2="12" y2="15"></line>
+              </svg>
+              <span>Publish Live</span>
+            </button>
+            <button type="button" id="lockAdminBtn" class="btn btn-outline btn-sm">
+              Lock
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main class="container admin-main">
+        <!-- Draft Notification Strip (only when unpublished edits exist) -->
+        <div id="adminDraftNotice" class="admin-draft-notice" style="display: none;">
+          <div>
+            <strong>You have <span id="adminDraftNoticeCount">0</span> unpublished change(s)</strong>
+            <span>Preview them on the storefront right now, or click <strong>Publish Live</strong> to update the live website for all customers.</span>
+          </div>
+          <div class="admin-draft-notice-actions">
+            <button type="button" id="noticePublishBtn" class="btn btn-whatsapp btn-sm">
+              Publish Live Now
+            </button>
+            <button type="button" id="noticeDiscardBtn" class="btn btn-outline btn-sm">
+              Discard Draft
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Summary Grid -->
+        <section class="admin-kpi-grid" aria-label="Menu Summary">
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">Total Products</span>
+            <strong id="kpiTotalProducts" class="admin-kpi-value">0</strong>
+            <span class="admin-kpi-meta">Across 7 categories</span>
+          </div>
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">Fresh Cream Cakes</span>
+            <strong id="kpiTotalCakes" class="admin-kpi-value">0</strong>
+            <span class="admin-kpi-meta">Custom message enabled</span>
+          </div>
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">Bestsellers</span>
+            <strong id="kpiTotalBestsellers" class="admin-kpi-value">0</strong>
+            <span class="admin-kpi-meta">Highlighted in menu</span>
+          </div>
+          <div class="admin-kpi-card">
+            <span class="admin-kpi-label">Pending Changes</span>
+            <strong id="kpiPendingDrafts" class="admin-kpi-value">0</strong>
+            <span id="kpiLastUpdated" class="admin-kpi-meta">Menu synced</span>
+          </div>
+        </section>
+
+        <!-- Search / Filter / Actions Toolbar -->
+        <section class="admin-toolbar">
+          <div class="admin-toolbar-left">
+            <div class="search-box">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="adminSearchInput"
+                placeholder="Search products by name, category, or weight..."
+                aria-label="Search menu items"
+              />
+            </div>
+
+            <select id="adminCategorySelect" class="sort-select" aria-label="Filter by category">
+              <option value="all">All Categories</option>
+            </select>
+          </div>
+
+          <div class="admin-toolbar-right">
+            <button type="button" id="addNewItemBtn" class="btn btn-primary btn-sm">
+              + Add New Item
+            </button>
+
+            <div class="admin-more-wrap">
+              <button type="button" id="moreActionsBtn" class="btn btn-outline btn-sm" aria-haspopup="true" aria-expanded="false">
+                More Actions ▾
+              </button>
+              <div id="moreActionsMenu" class="admin-dropdown" role="menu">
+                <button type="button" id="downloadJsonBtn" role="menuitem">
+                  Download catalog.json
+                </button>
+                <button type="button" id="discardDraftBtn" role="menuitem" class="danger-item">
+                  Discard Unpublished Draft
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="admin-results-meta">
+          <span id="adminResultsCount">Loading menu...</span>
+          <span class="admin-tip">Tip: Tap <strong>Photo</strong> on any item to replace its picture directly from your phone or computer.</span>
+        </div>
+
+        <!-- Product List / Responsive Cards -->
+        <section id="adminProductList" class="admin-product-list" aria-label="Menu Items"></section>
+      </main>
+    </div>
+
+    <!-- Hidden Quick Photo Upload Input (shared by quick "Photo" buttons) -->
+    <input
+      type="file"
+      id="quickPhotoInput"
+      accept="image/*"
+      style="display: none;"
+      aria-hidden="true"
+    />
+
+    <!-- =====================================================================
+         ADD / EDIT PRODUCT MODAL
+         ===================================================================== -->
+    <div id="productFormModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="productFormTitle">
+      <div class="modal-card admin-modal-card">
+        <div class="modal-header">
+          <h3 id="productFormTitle">Add New Menu Item</h3>
+          <button type="button" id="closeProductFormBtn" class="icon-btn" aria-label="Close product form">✕</button>
+        </div>
+        <div class="modal-body">
+          <form id="productForm" novalidate>
+            <input type="hidden" id="prodIdInput" />
+            <input type="hidden" id="prodMenuGroupInput" />
+            <input type="hidden" id="prodWeightNoteInput" />
+
+            <!-- Photo Upload Zone -->
+            <div class="form-group">
+              <label class="form-label">Product Photo</label>
+              <div class="admin-photo-editor">
+                <div class="admin-photo-preview-wrap">
+                  <img
+                    id="prodPhotoPreview"
+                    src="images/cat-bakery-specials.jpg"
+                    alt="Product photo preview"
+                    class="admin-photo-preview"
+                  />
+                </div>
+                <div id="photoDropZone" class="admin-dropzone">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                  </svg>
+                  <p>
+                    <strong>Upload Photo</strong> or drag &amp; drop here
+                  </p>
+                  <span>JPG, PNG, or WebP • Auto-compressed for fast loading</span>
+                  <input type="file" id="prodPhotoFileInput" accept="image/*" hidden />
+                </div>
+              </div>
+              <div id="photoCompressStatus" class="admin-compress-status"></div>
+
+              <div class="admin-url-row">
+                <label for="prodImageUrlInput" class="admin-url-label">Or paste image path / URL:</label>
+                <input
+                  type="text"
+                  id="prodImageUrlInput"
+                  class="form-input"
+                  placeholder="images/cat-bakery-specials.jpg or https://..."
+                />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="prodNameInput">Product Name <span class="req">*</span></label>
+                <input
+                  type="text"
+                  id="prodNameInput"
+                  class="form-input"
+                  placeholder="e.g. Choco Truffle Cake"
+                  required
+                />
+                <div id="errProdName" class="form-error">Please enter a product name.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="prodCategoryInput">Category <span class="req">*</span></label>
+                <select id="prodCategoryInput" class="form-select" required></select>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="prodPriceInput">Price (₹) <span class="req">*</span></label>
+                <input
+                  type="number"
+                  id="prodPriceInput"
+                  class="form-input"
+                  min="1"
+                  step="1"
+                  placeholder="e.g. 400"
+                  required
+                />
+                <div id="errProdPrice" class="form-error">Enter a valid price greater than ₹0.</div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="prodWeightInput">Weight / Pack Size (Optional)</label>
+                <input
+                  type="text"
+                  id="prodWeightInput"
+                  class="form-input"
+                  placeholder="e.g. ½ kg, 250g, per piece"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="prodDescInput">Short Description (Optional)</label>
+              <textarea
+                id="prodDescInput"
+                class="form-textarea"
+                rows="2"
+                placeholder="Freshly baked daily with quality ingredients..."
+              ></textarea>
+            </div>
+
+            <div class="admin-checkbox-grid">
+              <label class="admin-checkbox-card">
+                <input type="checkbox" id="prodBestsellerInput" />
+                <span>
+                  <strong>Bestseller</strong>
+                  <small>Shows gold bestseller badge</small>
+                </span>
+              </label>
+
+              <label class="admin-checkbox-card">
+                <input type="checkbox" id="prodFeaturedInput" />
+                <span>
+                  <strong>Featured on Homepage</strong>
+                  <small>Appears in Bestsellers row</small>
+                </span>
+              </label>
+
+              <label class="admin-checkbox-card">
+                <input type="checkbox" id="prodIsCakeInput" />
+                <span>
+                  <strong>Fresh Cream Cake</strong>
+                  <small>Enables custom message &amp; date</small>
+                </span>
+              </label>
+            </div>
+
+            <div class="admin-modal-footer">
+              <button type="button" id="cancelProductFormBtn" class="btn btn-outline btn-sm">
+                Cancel
+              </button>
+              <button type="submit" id="saveProductBtn" class="btn btn-primary">
+                Save Item to Draft
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         DELETE CONFIRMATION MODAL
+         ===================================================================== -->
+    <div id="deleteConfirmModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="deleteConfirmTitle">
+      <div class="modal-card admin-modal-card--sm">
+        <div class="modal-header">
+          <h3 id="deleteConfirmTitle">Delete Product?</h3>
+          <button type="button" id="closeDeleteModalBtn" class="icon-btn" aria-label="Close delete confirmation">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="admin-delete-preview">
+            <img id="deleteProdImg" src="" alt="" />
+            <div>
+              <strong id="deleteProdName">Product Name</strong>
+              <span id="deleteProdMeta">₹0</span>
+            </div>
+          </div>
+          <p class="admin-delete-text">
+            This removes the item from your menu draft. Remember to click <strong>Publish Live</strong> afterward to update the live website.
+          </p>
+          <div class="admin-modal-footer">
+            <button type="button" id="cancelDeleteBtn" class="btn btn-outline btn-sm">
+              Keep Item
+            </button>
+            <button type="button" id="confirmDeleteBtn" class="btn btn-danger btn-sm">
+              Delete Item
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         PUBLISH LIVE MODAL (GitHub Contents API -> Vercel Auto-Deploy)
+         ===================================================================== -->
+    <div id="publishModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="publishModalTitle">
+      <div class="modal-card admin-modal-card">
+        <div class="modal-header">
+          <h3 id="publishModalTitle">Publish Menu Updates Live</h3>
+          <button type="button" id="closePublishModalBtn" class="icon-btn" aria-label="Close publish modal">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="admin-publish-target">
+            <div>
+              <span class="admin-publish-label">Target Repository</span>
+              <strong id="publishRepoDisplay">ammapastry-bit/amma-pastries-ecity- (main)</strong>
+            </div>
+            <span id="publishDraftSummaryPill" class="admin-status-pill">0 changes</span>
+          </div>
+
+          <ul id="publishChangesSummary" class="admin-publish-summary"></ul>
+
+          <div class="form-group">
+            <label class="form-label" for="ghTokenInput">
+              GitHub Personal Access Token <span class="req">*</span>
+            </label>
+            <div class="admin-token-row">
+              <input
+                type="password"
+                id="ghTokenInput"
+                class="form-input"
+                placeholder="github_pat_... or ghp_..."
+                autocomplete="off"
+              />
+              <button type="button" id="saveGhTokenBtn" class="btn btn-outline btn-sm">
+                Save
+              </button>
+              <button type="button" id="clearGhTokenBtn" class="btn btn-outline btn-sm">
+                Clear
+              </button>
+            </div>
+            <p class="admin-token-help">
+              Create a fine-grained token on GitHub → Settings → Developer settings → Personal access tokens with <strong>Contents: Read &amp; write</strong> for this repo. Stored only in this browser.
+            </p>
+          </div>
+
+          <div id="publishProgressBox" class="admin-publish-progress" style="display: none;">
+            <span class="admin-spinner" aria-hidden="true"></span>
+            <span id="publishProgressText">Connecting to GitHub...</span>
+          </div>
+
+          <div id="publishResultBox" class="admin-publish-result" style="display: none;"></div>
+
+          <div class="admin-publish-actions">
+            <button type="button" id="confirmPublishBtn" class="btn btn-whatsapp" style="flex: 1;">
+              Publish Live to Website
+            </button>
+            <button type="button" id="publishDownloadJsonBtn" class="btn btn-outline btn-sm">
+              Download catalog.json
+            </button>
+          </div>
+          <p class="admin-deploy-note">
+            Once published, Vercel automatically rebuilds and updates your live website in ~15–30 seconds at zero extra hosting cost.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="js/admin.js?v=20261226g"></script>
+  </body>
+</html>

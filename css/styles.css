@@ -152,6 +152,55 @@ h4,
 }
 
 /* ==========================================================================
+   Owner Draft Preview Banner (shown only when local unpublished edits exist)
+   ========================================================================== */
+.draft-preview-banner {
+  background: linear-gradient(90deg, #452719, #613a27);
+  color: var(--ivory);
+  border-bottom: 1px solid rgba(198, 154, 89, 0.55);
+  font-size: 0.85rem;
+  padding: 10px 0;
+}
+
+.draft-preview-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.draft-preview-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.draft-preview-link {
+  color: #f3d7a8;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.draft-preview-link:hover {
+  color: #fff;
+}
+
+.draft-preview-dismiss {
+  background: rgba(255, 249, 240, 0.16);
+  color: var(--ivory);
+  border: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 0.78rem;
+}
+
+/* ==========================================================================
    Announcement Strip
    ========================================================================== */
 .top-strip {

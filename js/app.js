@@ -4,19 +4,23 @@
  * slide-over cart drawer, cake customization modal, and WhatsApp checkout flow.
  */
 
-import { BUSINESS_CONFIG } from "./config.js?v=20261226f";
-import { CATEGORIES, PRODUCTS } from "./products.js?v=20261226f";
-import { cart } from "./cart.js?v=20261226f";
+import { BUSINESS_CONFIG } from "./config.js?v=20261226g";
+import { CATEGORIES } from "./products.js?v=20261226g";
+import { loadCatalog } from "./catalog-store.js?v=20261226g";
+import { cart } from "./cart.js?v=20261226g";
 import {
   buildCartWhatsAppOrder,
   buildDirectCakeWhatsAppUrl,
   buildGeneralWhatsAppUrl,
-} from "./whatsapp.js?v=20261226f";
+} from "./whatsapp.js?v=20261226g";
 
 // ============================================================================
 // Application State
 // ============================================================================
 const state = {
+  products: [],
+  productMap: {},
+  cakes: [],
   activeCategory: "all", // "all" | "bakery-snacks" | category id
   searchQuery: "",
   sortBy: "default",
@@ -26,8 +30,45 @@ const state = {
 };
 
 const CATEGORY_MAP = Object.fromEntries(CATEGORIES.map((c) => [c.id, c]));
-const PRODUCT_MAP = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]));
-const CAKES = PRODUCTS.filter((p) => p.isCake);
+
+function setCatalogData(products) {
+  state.products = products;
+  state.productMap = Object.fromEntries(products.map((p) => [p.id, p]));
+  state.cakes = products.filter((p) => p.isCake);
+}
+
+function updateDynamicCounts() {
+  const total = String(state.products.length);
+  const cakesCount = String(state.cakes.length);
+  document.querySelectorAll(".js-total-count").forEach((el) => {
+    el.textContent = total;
+  });
+  document.querySelectorAll(".js-cakes-count").forEach((el) => {
+    el.textContent = cakesCount;
+  });
+}
+
+function showDraftPreviewBanner(draftCount) {
+  if (!draftCount || document.getElementById("draftPreviewBanner")) return;
+  const banner = document.createElement("div");
+  banner.id = "draftPreviewBanner";
+  banner.className = "draft-preview-banner";
+  banner.innerHTML = `
+    <div class="container draft-preview-inner">
+      <span>
+        <strong>Owner Preview:</strong> Showing ${draftCount} unpublished menu change${draftCount === 1 ? "" : "s"}.
+      </span>
+      <div class="draft-preview-actions">
+        <a href="admin.html" class="draft-preview-link">Open Admin Dashboard to Publish Live →</a>
+        <button type="button" class="draft-preview-dismiss" aria-label="Dismiss preview notice">✕</button>
+      </div>
+    </div>
+  `;
+  banner.querySelector(".draft-preview-dismiss")?.addEventListener("click", () => {
+    banner.remove();
+  });
+  document.body.insertBefore(banner, document.body.firstChild);
+}
 
 // ============================================================================
 // Helpers
@@ -152,7 +193,7 @@ function renderCategories() {
   if (!grid) return;
 
   grid.innerHTML = CATEGORIES.map((cat) => {
-    const count = PRODUCTS.filter((p) => p.category === cat.id).length;
+    const count = state.products.filter((p) => p.category === cat.id).length;
     return `
       <button type="button" class="category-card js-category-jump" data-category="${escapeHtml(cat.id)}">
         <img src="${escapeHtml(cat.image)}" alt="${escapeHtml(cat.name)}" loading="lazy" referrerpolicy="no-referrer" />
@@ -181,28 +222,28 @@ function renderCategories() {
 function renderBestsellers() {
   const grid = document.getElementById("bestsellersGrid");
   if (!grid) return;
-  const featured = PRODUCTS.filter((p) => p.featured).slice(0, 8);
+  const featured = state.products.filter((p) => p.featured).slice(0, 8);
   grid.innerHTML = featured.map((p) => renderProductCard(p, "best")).join("");
 }
 
 function renderCakesCollection() {
   const grid = document.getElementById("cakesGrid");
   if (!grid) return;
-  grid.innerHTML = CAKES.map((cake) => renderProductCard(cake, "cakes")).join("");
+  grid.innerHTML = state.cakes.map((cake) => renderProductCard(cake, "cakes")).join("");
 }
 
 function renderFilterPills() {
   const wrap = document.getElementById("filterPills");
   if (!wrap) return;
 
-  const bakerySnacksCount = PRODUCTS.filter((p) => !p.isCake).length;
+  const bakerySnacksCount = state.products.filter((p) => !p.isCake).length;
 
   const pills = [
-    { id: "all", label: `All Products (${PRODUCTS.length})` },
+    { id: "all", label: `All Products (${state.products.length})` },
     { id: "bakery-snacks", label: `Bakery & Snacks (${bakerySnacksCount})` },
     ...CATEGORIES.map((c) => ({
       id: c.id,
-      label: `${c.name} (${PRODUCTS.filter((p) => p.category === c.id).length})`,
+      label: `${c.name} (${state.products.filter((p) => p.category === c.id).length})`,
     })),
   ];
 
@@ -224,7 +265,7 @@ function renderFilterPills() {
 }
 
 function getFilteredProducts() {
-  let list = [...PRODUCTS];
+  let list = [...state.products];
 
   if (state.activeCategory === "bakery-snacks") {
     list = list.filter((p) => !p.isCake);
@@ -273,7 +314,7 @@ function renderCatalogue() {
     state.sortBy !== "default";
 
   if (countEl) {
-    countEl.textContent = `Showing ${filtered.length} of ${PRODUCTS.length} products`;
+    countEl.textContent = `Showing ${filtered.length} of ${state.products.length} products`;
   }
   if (resetBtn) {
     resetBtn.style.display = hasFilters ? "inline-flex" : "none";
@@ -284,10 +325,10 @@ function renderCatalogue() {
       <div class="empty-search-state" style="grid-column: 1 / -1;">
         <h3 style="margin-bottom: 8px;">No matching bakery items found</h3>
         <p style="color: var(--text-muted); margin: 0 0 18px;">
-          Try searching with a different keyword or browse all 95 items in our menu.
+          Try searching with a different keyword or browse all ${state.products.length} items in our menu.
         </p>
         <button type="button" class="btn btn-primary btn-sm js-reset-filters-inline">
-          Show All 95 Products
+          Show All ${state.products.length} Products
         </button>
       </div>
     `;
@@ -441,7 +482,7 @@ function closeMobileNav() {
 function populateCakeModalSelect() {
   const select = document.getElementById("cakeFlavourSelect");
   if (!select) return;
-  select.innerHTML = CAKES.map(
+  select.innerHTML = state.cakes.map(
     (cake) =>
       `<option value="${escapeHtml(cake.id)}">${escapeHtml(cake.name)} — ${formatPrice(cake.price)}${
         cake.weight === "½ kg" ? " / ½ kg" : ""
@@ -450,7 +491,7 @@ function populateCakeModalSelect() {
 }
 
 function updateCakeModalPricing(cakeId) {
-  const cake = PRODUCT_MAP[cakeId] || CAKES[0];
+  const cake = state.productMap[cakeId] || state.cakes[0];
   if (!cake) return;
   const weightEl = document.getElementById("cakeWeightDisplay");
   const priceEl = document.getElementById("cakePriceDisplay");
@@ -459,6 +500,10 @@ function updateCakeModalPricing(cakeId) {
 }
 
 function openCakeModal(cakeId = null) {
+  if (state.cakes.length === 0) {
+    showToast("No cakes are currently listed in the menu.");
+    return;
+  }
   const modal = document.getElementById("cakeModal");
   const select = document.getElementById("cakeFlavourSelect");
   const dateInput = document.getElementById("cakeDateInput");
@@ -466,7 +511,7 @@ function openCakeModal(cakeId = null) {
   const msgInput = document.getElementById("cakeMessageInput");
   const noteInput = document.getElementById("cakeInstructionsInput");
 
-  const targetId = cakeId && PRODUCT_MAP[cakeId] ? cakeId : CAKES[0].id;
+  const targetId = cakeId && state.productMap[cakeId] ? cakeId : state.cakes[0].id;
   if (select) select.value = targetId;
   if (qtyInput) qtyInput.value = "1";
   if (msgInput) msgInput.value = "";
@@ -763,7 +808,7 @@ function bindEvents() {
   // Cake Customization Modal
   document
     .getElementById("openCustomCakeBannerBtn")
-    ?.addEventListener("click", () => openCakeModal(CAKES[0]?.id));
+    ?.addEventListener("click", () => openCakeModal(state.cakes[0]?.id));
   document.getElementById("closeCakeModalBtn")?.addEventListener("click", closeCakeModal);
   document.getElementById("cakeModal")?.addEventListener("click", (e) => {
     if (e.target.id === "cakeModal") closeCakeModal();
@@ -775,7 +820,7 @@ function bindEvents() {
   document.getElementById("cakeCustomForm")?.addEventListener("submit", (e) => {
     e.preventDefault();
     const cakeId = document.getElementById("cakeFlavourSelect")?.value;
-    const cake = PRODUCT_MAP[cakeId];
+    const cake = state.productMap[cakeId];
     if (!cake) return;
     const qty = Math.max(1, parseInt(document.getElementById("cakeQtyInput")?.value, 10) || 1);
     const message = document.getElementById("cakeMessageInput")?.value || "";
@@ -790,7 +835,7 @@ function bindEvents() {
 
   document.getElementById("directCakeWaBtn")?.addEventListener("click", () => {
     const cakeId = document.getElementById("cakeFlavourSelect")?.value;
-    const cake = PRODUCT_MAP[cakeId];
+    const cake = state.productMap[cakeId];
     if (!cake) return;
     const quantity = Math.max(1, parseInt(document.getElementById("cakeQtyInput")?.value, 10) || 1);
     const message = document.getElementById("cakeMessageInput")?.value || "";
@@ -890,7 +935,7 @@ function bindEvents() {
     const addBtn = e.target.closest(".js-add-to-cart");
     if (addBtn) {
       const id = addBtn.dataset.id;
-      const product = PRODUCT_MAP[id];
+      const product = state.productMap[id];
       if (!product) return;
       const qty = state.cardQuantities[id] || 1;
       cart.addItem(product, qty);
@@ -964,12 +1009,21 @@ function resetFilters() {
 // ============================================================================
 // Bootstrap
 // ============================================================================
-function init() {
+async function init() {
   const yearEl = document.getElementById("currentYear");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   wireOfficialLogo();
   wireStaticWhatsAppLinks();
+
+  const catalog = await loadCatalog();
+  setCatalogData(catalog.products);
+  updateDynamicCounts();
+
+  if (catalog.hasDraft) {
+    showDraftPreviewBanner(catalog.draftCount);
+  }
+
   renderCategories();
   renderBestsellers();
   renderCakesCollection();

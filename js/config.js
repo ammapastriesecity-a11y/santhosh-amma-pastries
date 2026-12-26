@@ -47,4 +47,15 @@ export const BUSINESS_CONFIG = {
 
   // Currency
   currencySymbol: "₹",
+
+  // Owner Admin Dashboard & Live Publishing Configuration
+  admin: {
+    // Change this passcode in js/config.js before sharing your live admin URL
+    passcode: "amma2026",
+    githubOwner: "ammapastry-bit",
+    githubRepo: "amma-pastries-ecity-",
+    githubBranch: "main",
+    catalogPath: "data/catalog.json",
+    uploadsDir: "images/uploads",
+  },
 };
